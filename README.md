@@ -30,7 +30,7 @@ Options:
 
 1. **Load** - parse PE (pefile) or ELF (pyelftools), grab `.text`, exports, imports.
 2. **Discover** - candidate function starts = exports + direct call targets + prologue signatures (`push rbp; mov rbp,rsp`, `sub rsp, imm`). Disassemble forward to `ret` / `int3` / `jmp` / next known start.
-3. **Fingerprint** — each function becomes a set of mnemonic 3-gram hashes.
+3. **Fingerprint** - each function becomes a set of mnemonic 3-gram hashes.
 4. **Match** - exported functions pair by name; the rest pair by best Jaccard over an inverted shingle index, with an instruction-count ratio filter.
 5. **Score** - `(1 - similarity) * 100 + size delta + exported bonus`. Higher = more interesting.
 6. **Report** - console, JSON, Markdown, HTML.
